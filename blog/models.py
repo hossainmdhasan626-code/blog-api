@@ -21,11 +21,11 @@ class Post(TimeStampedModel):
     title = models.CharField(
         max_length=100,
     )
-    description = models.TextField(max_length=300, blank=True)
+    description = models.TextField(blank=True)
     author = models.ForeignKey(
-        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="post"
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="posts"
     )
     category = models.ForeignKey(
-        Category, on_delete=models.PROTECT, blank=True, null=True, related_name="post"
+        Category, on_delete=models.PROTECT, blank=True, null=True, related_name="posts"
     )
     is_active = models.BooleanField(default=True)
