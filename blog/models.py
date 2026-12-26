@@ -12,14 +12,20 @@ class TimeStampedModel(models.Model):
 
 
 class Category(TimeStampedModel):
-    name = models.CharField(unique=True)
-    description = models.TextField(blank=True)
+    name = models.CharField(max_length=100, unique=True)
+    description = models.TextField(max_length=300, blank=True)
     is_active = models.BooleanField(default=True)
 
 
 class Post(TimeStampedModel):
-    title = models.CharField()
-    description = models.TextField(blank=True)
-    author = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
-    Category = models.ForeignKey(Category, on_delete=models.PROTECT, blank=True)
+    title = models.CharField(
+        max_length=100,
+    )
+    description = models.TextField(max_length=300, blank=True)
+    author = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="post"
+    )
+    category = models.ForeignKey(
+        Category, on_delete=models.PROTECT, blank=True, null=True, related_name="post"
+    )
     is_active = models.BooleanField(default=True)
