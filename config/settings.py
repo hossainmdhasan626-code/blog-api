@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     # ---Rest Framework---
     "rest_framework",
+    # ---Token---
     "rest_framework_simplejwt",
     # ---Custom Apps---
     "accounts",
@@ -130,8 +131,8 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 # ---Custom User Model---
 AUTH_USER_MODEL = "accounts.User"
 
-# ---Token---
 REST_FRAMEWORK = {
+    # ---Simplejwt---
     "DEFAULT_AUTHENTICATION_CLASSES": (
         "rest_framework_simplejwt.authentication.JWTAuthentication",
     ),
