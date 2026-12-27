@@ -21,7 +21,7 @@ class Post(TimeStampedModel):
     title = models.CharField(
         max_length=100,
     )
-    description = models.TextField(blank=True)
+    content = models.TextField()
     author = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="posts"
     )

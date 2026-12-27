@@ -8,7 +8,7 @@ from .models import Category, Post
 # Register your models here.
 @admin.register(Post)
 class PostAdmin(admin.ModelAdmin):
-    list_display = ("title", "description", "author", "category", "is_active")
+    list_display = ("title", "content", "author", "category", "is_active")
 
 
 @admin.register(Category)
