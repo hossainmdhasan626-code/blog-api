@@ -12,10 +12,10 @@ from .views import (
 )
 
 urlpatterns = [
-    # ---Categorys---
-    path("categorys/", CategoryAPIView.as_view(), name="categorys"),
+    # ---Categories---
+    path("categories/", CategoryAPIView.as_view(), name="categories"),
     path(
-        "categorys/<int:pk>/",
+        "categories/<int:pk>/",
         CategoryDetailAPIView.as_view(),
         name="specific_category_get_patch_delete",
     ),
