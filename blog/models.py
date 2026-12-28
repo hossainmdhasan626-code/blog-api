@@ -29,3 +29,12 @@ class Post(TimeStampedModel):
         Category, on_delete=models.PROTECT, blank=True, null=True, related_name="posts"
     )
     is_active = models.BooleanField(default=True)
+
+
+class Comment(TimeStampedModel):
+    content = models.TextField()
+    author = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="comments"
+    )
+    post = models.ForeignKey(Post, on_delete=models.CASCADE, related_name="comments")
+    is_active = models.BooleanField(default=True)

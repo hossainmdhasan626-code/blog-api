@@ -3,7 +3,7 @@ from rest_framework import serializers
 from rest_framework.exceptions import ValidationError
 
 # ---Model---
-from .models import Category, Post
+from .models import Category, Comment, Post
 
 
 # Checking whether the data received in the body consists only of empty space.
@@ -51,4 +51,15 @@ class PostSerializer(serializers.ModelSerializer):
 
     def validate_content(self, value):
         check_is_it_space(value=value, field="Content")
+        return value
+
+
+class CommentSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Comment
+        fields = ["id", "content", "author", "post", "created_at"]
+        extra_kwargs = {"author": {"read_only": True}, "post": {"read_only": True}}
+
+    def validate_content(self, value):
+        check_is_it_space(value=value, field="content")
         return value
