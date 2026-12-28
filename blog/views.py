@@ -3,15 +3,15 @@ from django.shortcuts import get_object_or_404
 
 # ---Drf---
 from rest_framework import status
-from rest_framework.permissions import AllowAny, IsAdminUser
+from rest_framework.permissions import AllowAny, IsAdminUser, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
 # ---Model---
-from .models import Category
+from .models import Category, Post
 
 # ---Serializer---
-from .serializers import CategorySerializer
+from .serializers import CategorySerializer, PostSerializer
 
 
 # Create your views here.
@@ -27,7 +27,6 @@ class CategoryAPIView(APIView):
 
         query = Category.objects.filter(is_active=True)
         serializer = CategorySerializer(instance=query, many=True)
-
         return Response(
             {
                 "message": "All category have been successfully retrieved.",
@@ -39,7 +38,6 @@ class CategoryAPIView(APIView):
     def post(self, request):
 
         data = request.data
-
         serializer = CategorySerializer(data=data)
         serializer.is_valid(raise_exception=True)
         serializer.save()
@@ -59,9 +57,7 @@ class CategoryDetailAPIView(APIView):
     def get(self, request, pk):
 
         query = get_object_or_404(Category, id=pk, is_active=True)
-
         serializer = CategorySerializer(instance=query)
-
         return Response(
             {
                 "message": "Category has been successfully retrieved.",
@@ -73,11 +69,9 @@ class CategoryDetailAPIView(APIView):
     def patch(self, request, pk):
 
         query = get_object_or_404(Category, id=pk, is_active=True)
-
         serializer = CategorySerializer(query, data=request.data, partial=True)
         serializer.is_valid(raise_exception=True)
         serializer.save()
-
         return Response(
             {"message": "Category updated successfully.", "data": serializer.data},
             status=status.HTTP_200_OK,
@@ -88,7 +82,85 @@ class CategoryDetailAPIView(APIView):
         query = get_object_or_404(Category, id=pk, is_active=True)
         query.is_active = False
         query.save()
+        return Response(
+            status=status.HTTP_204_NO_CONTENT,
+        )
 
+
+class PostAPIView(APIView):
+    def get_permissions(self):
+        if self.request.method == "GET":
+            return [AllowAny()]
+        else:
+            return [IsAuthenticated()]
+
+    def get(self, request):
+
+        query = Post.objects.filter(is_active=True).select_related("author", "category")
+        serializer = PostSerializer(instance=query, many=True)
+        return Response(
+            {
+                "message": "All posts have been successfully retrieved.",
+                "data": serializer.data,
+            },
+            status=status.HTTP_200_OK,
+        )
+
+    def post(self, request):
+
+        data = request.data
+        serializer = PostSerializer(data=data)
+        serializer.is_valid(raise_exception=True)
+        serializer.save(author=request.user)
+        return Response(
+            {"message": "Post created successfully.", "data": serializer.data},
+            status=status.HTTP_201_CREATED,
+        )
+
+
+class PostDetailAPIView(APIView):
+    def get_permissions(self):
+        if self.request.method == "GET":
+            return [AllowAny()]
+        else:
+            return [IsAuthenticated()]
+
+    def get(self, request, pk):
+
+        query = get_object_or_404(
+            Post.objects.select_related("author", "category"), id=pk, is_active=True
+        )
+        serializer = PostSerializer(instance=query)
+        return Response(
+            {
+                "message": "Posts have been successfully retrieved.",
+                "data": serializer.data,
+            },
+            status=status.HTTP_200_OK,
+        )
+
+    def patch(self, request, pk):
+
+        query = get_object_or_404(
+            Post.objects.select_related("author", "category"),
+            id=pk,
+            is_active=True,
+            author=request.user,
+        )
+
+        serializer = PostSerializer(query, data=request.data, partial=True)
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
+        return Response(
+            {"message": "Post updated successfully.", "data": serializer.data},
+            status=status.HTTP_200_OK,
+        )
+
+    def delete(self, request, pk):
+
+        query = get_object_or_404(Post, id=pk, author=request.user, is_active=True)
+        query.is_active = False
+        query.save()
         return Response(
             status=status.HTTP_204_NO_CONTENT,
         )

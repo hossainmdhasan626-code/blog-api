@@ -6,6 +6,13 @@ from rest_framework.exceptions import ValidationError
 from .models import Category, Post
 
 
+# Checking whether the data received in the body consists only of empty space.
+def check_is_it_space(value, field):
+    if not value.strip():
+        raise ValidationError(f"{field} can't be a space")
+    return value
+
+
 class CategorySerializer(serializers.ModelSerializer):
     class Meta:
         model = Category
@@ -13,6 +20,35 @@ class CategorySerializer(serializers.ModelSerializer):
         extra_kwargs = {"name": {"required": True}}
 
     def validate_name(self, value):
-        if not value.strip():
-            raise ValidationError("Name can't be a space")
+        # if not value.strip():
+        #     raise ValidationError("Name can't be a space")
+        # return value
+        check_is_it_space(value=value, field="Name")
+        return value
+
+
+class PostSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Post
+        fields = [
+            "id",
+            "title",
+            "content",
+            "author",
+            "category",
+            "is_active",
+            "created_at",
+        ]
+        extra_kwargs = {
+            "author": {"read_only": True},
+            "created_at": {"read_only": True},
+            "is_active": {"read_only": True},
+        }
+
+    def validate_title(self, value):
+        check_is_it_space(value=value, field="Title")
+        return value
+
+    def validate_content(self, value):
+        check_is_it_space(value=value, field="Content")
         return value
