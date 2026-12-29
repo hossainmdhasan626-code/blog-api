@@ -13,7 +13,7 @@ class TimeStampedModel(models.Model):
 
 class Category(TimeStampedModel):
     name = models.CharField(max_length=100, unique=True)
-    description = models.TextField(max_length=300, blank=True)
+    description = models.TextField(blank=True)
     is_active = models.BooleanField(default=True)
 
 

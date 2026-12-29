@@ -3,13 +3,12 @@ from django.shortcuts import get_object_or_404
 
 # ---Drf---
 from rest_framework import status
-from rest_framework.exceptions import NotFound
 from rest_framework.permissions import AllowAny, IsAdminUser, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
 # ---Model---
-from .models import Category, Comment, Post
+from .models import Category, Post
 
 # ---Serializer---
 from .serializers import CategorySerializer, CommentSerializer, PostSerializer
