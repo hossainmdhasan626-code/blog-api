@@ -20,9 +20,6 @@ class CategorySerializer(serializers.ModelSerializer):
         extra_kwargs = {"name": {"required": True}}
 
     def validate_name(self, value):
-        # if not value.strip():
-        #     raise ValidationError("Name can't be a space")
-        # return value
         check_is_it_space(value=value, field="Name")
         return value
 
