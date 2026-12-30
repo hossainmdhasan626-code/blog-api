@@ -203,9 +203,7 @@ class CommentDetailAPIView(APIView):
 
     def patch(self, request, post_id, comment_id):
 
-        post_query = get_object_or_404(
-            Post, id=post_id, author=request.user, is_active=True
-        )
+        post_query = get_object_or_404(Post, id=post_id, is_active=True)
         comment_query = get_object_or_404(
             post_query.comments, id=comment_id, author=request.user, is_active=True
         )
@@ -219,9 +217,7 @@ class CommentDetailAPIView(APIView):
 
     def delete(self, request, post_id, comment_id):
 
-        post_query = get_object_or_404(
-            Post, id=post_id, author=request.user, is_active=True
-        )
+        post_query = get_object_or_404(Post, id=post_id, is_active=True)
         comment_query = get_object_or_404(
             post_query.comments, id=comment_id, author=request.user, is_active=True
         )
